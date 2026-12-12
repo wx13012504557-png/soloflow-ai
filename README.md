@@ -27,16 +27,16 @@ npm run dev
 | `MODEL_TIMEOUT_MS` | 默认 12000 毫秒 |
 | `MODEL_RESPONSE_FORMAT` | 可选。远程默认 `json_object`，loopback 默认 `json_schema` |
 
-本次实机使用本地 llama.cpp 的 OpenAI 兼容 HTTP 接口。若已有 llama.cpp 和对应 GGUF，使用下列命令运行同一模型。没有 GPU 时可配置一个远程模型；模型权重和可执行文件独立于源码。
-
-```powershell
-& .\llama-server.exe -m .\Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen3-4b-instruct --host 127.0.0.1 --port 18081 -ngl 99 --ctx-size 16384 --parallel 2 --no-webui
-```
+当前项目默认切换为 DeepSeek Flash 的 OpenAI 兼容接口。DeepSeek 的 API key 只放在部署服务器的环境变量中，不写进前端、不提交到 Git。没有网络或 API 额度时，仍可改回本机 llama.cpp；模型权重和可执行文件独立于源码。
 
 ```dotenv
-MODEL_BASE_URL=http://127.0.0.1:18081/v1
-MODEL_NAME=qwen3-4b-instruct
+MODEL_BASE_URL=https://api.deepseek.com
+MODEL_NAME=deepseek-flash
+MODEL_API_KEY=服务端环境变量中的 DeepSeek key
+MODEL_RESPONSE_FORMAT=json_object
 ```
+
+DeepSeek 官方当前的 Flash 模型名为 `deepseek-flash`，接口使用 `https://api.deepseek.com`。若改回本机 llama.cpp，再使用 `http://127.0.0.1:18081/v1` 和本地模型别名。
 
 四个入口是分析咨询、问 AI、生成任务草案、整理交付与回访。模型只返回建议或草案，经营者在对应页面确认后写入。没有模型时仍能手填、加载未修改的预置咨询回放，并用标记为模板的任务和交付草案完成演示。真实问答无上下文起步，操作人可明确授权当前咨询或当前订单，后续只带最近四轮。公共示例实时调用限额为每日每会话 24 次、每网络标识 120 次。分析上限 6,000 字，问题上限 2,000 字。
 
