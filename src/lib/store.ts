@@ -23,8 +23,17 @@ const cookieName = (area: Area) => area === "demo" ? demoCookie : userCookie;
 let database: DatabaseSync | undefined;
 export function db() {
   if (database) return database;
-  const path = resolve(/*turbopackIgnore: true*/ process.env.SOLOFLOW_DB_PATH || ".data/soloflow.sqlite");
-  mkdirSync(dirname(path), { recursive: true });
+  const configuredPath = resolve(/*turbopackIgnore: true*/ process.env.SOLOFLOW_DB_PATH || ".data/soloflow.sqlite");
+  let path = configuredPath;
+  try {
+    mkdirSync(dirname(path), { recursive: true });
+  } catch {
+    // Free hosts may expose an environment variable for a paid persistent disk
+    // even when that mount is unavailable. Keep the demo usable on ephemeral
+    // plans while preserving the configured path when the disk is present.
+    path = resolve(".data/soloflow.sqlite");
+    mkdirSync(dirname(path), { recursive: true });
+  }
   const instance = new DatabaseSync(path);
   instance.exec(`
     PRAGMA foreign_keys = ON;
