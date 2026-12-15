@@ -2,6 +2,18 @@
 
 SoloFlow AI 为个人视频剪辑师和小型内容制作服务者整理客户咨询、计算报价、安排执行并记录交付。公开示例可免登录体验同一订单从需求到回访的流程，正式工作区使用独立账户。摄影、家教和自定义行业可整理需求、保存草稿及向 AI 自由提问。
 
+## 在线打开产品
+
+- [打开 SoloFlow AI 首页](https://soloflow-ai-yt4b.onrender.com/)
+- [免注册体验示例订单](https://soloflow-ai-yt4b.onrender.com/demo)
+- [登录或创建正式工作区账号](https://soloflow-ai-yt4b.onrender.com/login)
+
+直接用手机或电脑浏览器打开上述链接即可。Render 免费实例休眠后首次访问可能需要等待约一分钟。当前演示部署使用临时数据库，实例重建时账号和订单可能丢失，请勿输入真实隐私资料或依赖其长期保存重要数据。
+
+## 本机运行源码
+
+在 GitHub 点击 **Code → Download ZIP** 下载并解压，或使用 `git clone https://github.com/wx13012504557-png/soloflow-ai.git`。进入项目目录后安装 Node.js 22.13 或更新版本，运行以下命令。启动后在本机浏览器打开终端显示的地址，通常是 `http://127.0.0.1:3000`。实时 AI 需要在本机 `.env.local` 配置自己的 DeepSeek API key，参考下方说明。
+
 ## 启动
 
 需要 Node.js 22.13 或更新版本和 npm。项目使用 Next.js、React、TypeScript、Zod 和 Node 内置 SQLite。
